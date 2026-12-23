@@ -16,7 +16,7 @@
     eventTitle: "Majelis Akad — Zhufira & Radifan",
     eventLocation: "Masjid Al-Huda, Griya Shanta",
     eventDescription:
-      "Akad Pernikahan Zhufira Aulia Rimba Ajrina (Putri Bapak Moch. Agus Susanto & Ibu F. Vivianti) dan Hasyyidan Muhammad Radifan (Putra Bapak Alm. Chusnul Hidayat & Ibu Aina Niawaty).",
+      "Akad Pernikahan Zhufira Aulia Rimba Ajrina (Putri Bapak Moch. Agus Susanto & Ibu F. Vivianti) dan Hasyidan Mukhammad Radifan (Putra Bapak Alm. Chusnul Hidayat & Ibu Aina Niawaty).",
 
     // Masukkan tautan langsung Google Maps dari lokasi resmi bila ingin mengganti tautan pencarian default
     googleMapsUrl:
