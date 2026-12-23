@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Majelis Akad — Zhufira &amp; Radifan</title>
+  <meta name="description" content="Undangan Pernikahan Digital — Majelis Akad Zhufira Aulia Rimba Ajrina &amp; Hasyyidan Muhammad Radifan. Rabu, 17 Maret 2027 di Masjid Al-Huda, Griya Shanta." />
+  <meta property="og:title" content="Majelis Akad — Zhufira &amp; Radifan" />
+  <meta property="og:description" content="Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam akad pernikahan kami." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FBF8F3" />
+
+  <!-- Preload Opening Garden Illustration -->
+  <link rel="preload" as="image" href="assets/hero-garden.jpg" />
+
+  <!-- Google Fonts: Refined Editorial Serif, Calligraphy Script, Airy Sans & Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-locked">
+  <!-- Falling Watercolor Petals Canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Music Control (accessible everywhere) -->
+  <button
+    type="button"
+    id="music-toggle"
+    class="music-btn"
+    aria-label="Putar atau hentikan musik latar"
+    aria-pressed="false"
+    title="Musik Latar"
+  >
+    <span class="music-ring" aria-hidden="true"></span>
+    <span class="music-bars" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </span>
+    <svg class="music-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+      <line x1="3" y1="3" x2="21" y2="21"></line>
+    </svg>
+  </button>
+
+  <!-- Opening Screen (Full Viewport Garden Cover) -->
+  <section id="opening-screen" class="opening-screen" aria-label="Halaman Pembuka Undangan">
+    <!-- Decorative book/letter opening veil -->
+    <div class="opening-bg" aria-hidden="true">
+      <img src="assets/hero-garden.jpg" alt="" class="opening-bg-img" />
+      <div class="opening-wash"></div>
+    </div>
+
+    <!-- Swaying Corner Botanical Overlays -->
+    <div class="opening-branch opening-branch--tl breeze-a bloom-load" aria-hidden="true">
+      <img src="assets/branch-top.jpg" alt="" class="multiply-art" />
+    </div>
+    <div class="opening-branch opening-branch--br breeze-b bloom-load" aria-hidden="true">
+      <img src="assets/spray-bottom.jpg" alt="" class="multiply-art flip-x" />
+    </div>
+
+    <!-- Folio Door Line (visual hint of letter/book opening) -->
+    <div class="opening-content">
+      <div class="opening-card">
+        <div class="opening-ornament bloom-load" aria-hidden="true">
+          <svg viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 12H48" stroke="currentColor" stroke-width="0.8" />
+            <path d="M72 12H112" stroke="currentColor" stroke-width="0.8" />
+            <path d="M60 4C62.5 8 66 10.5 69 12C66 13.5 62.5 16 60 20C57.5 16 54 13.5 51 12C54 10.5 57.5 8 60 4Z" stroke="currentColor" stroke-width="0.9" fill="rgba(185,154,91,0.16)" />
+            <circle cx="48" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="72" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+
+        <p class="eyebrow opening-eyebrow">The Wedding Of</p>
+
+        <h1 class="opening-title">
+          <span class="name-top">Zhufira</span>
+          <span class="amp-inline">&amp;</span>
+          <span class="name-bottom">Radifan</span>
+        </h1>
+
+        <div class="opening-subtitle-wrap">
+          <span class="hairline"></span>
+          <p class="opening-subtitle">Majelis Akad</p>
+          <span class="hairline"></span>
+        </div>
+
+        <p class="opening-date-whisper">Rabu, 17 Maret 2027</p>
+
+        <!-- Dynamic Guest Name (shown when ?to=Nama is present in URL) -->
+        <div id="guest-greeting" class="guest-greeting" hidden>
+          <span class="guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</span>
+          <strong id="guest-name" class="guest-name"></strong>
+        </div>
+
+        <button type="button" id="open-invitation-btn" class="btn-primary opening-btn">
+          <span class="btn-shimmer" aria-hidden="true"></span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M3 7l9 6 9-6"></path>
+          </svg>
+          <span>Buka Undangan</span>
+        </button>
+
+        <p class="opening-hint">Ketuk untuk membuka undangan &amp; mengalunkan musik</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Invitation Content -->
+  <div id="main-wrapper" class="main-wrapper" aria-hidden="true">
+    <!-- Atmospheric Ambient Outer Backdrop for Desktop/Tablet -->
+    <div class="desktop-aura" aria-hidden="true">
+      <div class="aura-branch aura-branch--left breeze-slow" data-parallax="0.08">
+        <img src="assets/branch-top.jpg" alt="" class="multiply-art" />
+      </div>
+      <div class="aura-branch aura-branch--right breeze-slow-rev" data-parallax="0.12">
+        <img src="assets/spray-bottom.jpg" alt="" class="multiply-art flip-x" />
+      </div>
+    </div>
+
+    <!-- Centered Editorial Fine-Art Invitation Book -->
+    <main id="main-content" class="invitation-shell">
+      <!-- Subtle Double Gold Hairline Inner Frame -->
+      <div class="page-frame" aria-hidden="true"></div>
+
+      <!-- SECTION 1: Salam & Pembuka -->
+      <section id="salam" class="section section-salam">
+        <!-- Corner botanical branches with parallax & gentle wind sway -->
+        <div class="corner-art corner-art--tl breeze-a reveal-corner" data-parallax="-0.06" aria-hidden="true">
+          <img src="assets/branch-top.jpg" alt="" class="multiply-art" />
+        </div>
+        <div class="corner-art corner-art--tr breeze-b reveal-corner" data-parallax="-0.04" aria-hidden="true">
+          <img src="assets/branch-top.jpg" alt="" class="multiply-art flip-x" />
+        </div>
+
+        <div class="section-inner">
+          <div class="bismillah reveal" aria-label="Bismillahirrahmanirrahim">
+            بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+          </div>
+
+          <p class="section-eyebrow reveal delay-1">Majelis Akad</p>
+
+          <h2 class="salam-heading reveal delay-2">
+            Assalamu’alaikum Warahmatullahi Wabarakatuh
+          </h2>
+
+          <p class="body-prose reveal delay-3">
+            Dengan memohon rahmat, ridha, dan keberkahan Allah Subhanahu wa Ta’ala, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk berkenan hadir dalam akad pernikahan kami.
+          </p>
+
+          <div class="botanical-divider reveal-bloom delay-4" aria-hidden="true">
+            <img src="assets/divider-botanical.jpg" alt="" class="multiply-art" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Nama Kedua Mempelai -->
+      <section id="mempelai" class="section section-mempelai">
+        <div class="corner-art corner-art--side-r breeze-slow reveal-corner" data-parallax="0.06" aria-hidden="true">
+          <img src="assets/spray-bottom.jpg" alt="" class="multiply-art flip-x" />
+        </div>
+
+        <div class="section-inner">
+          <p class="section-eyebrow reveal">Dengan Memohon Ridha Allah SWT</p>
+
+          <!-- Bride -->
+          <article class="couple-card reveal-bloom delay-1">
+            <span class="couple-role">Mempelai Wanita</span>
+            <h2 class="couple-name">Zhufira Aulia Rimba Ajrina</h2>
+            <div class="couple-rule" aria-hidden="true"></div>
+            <p class="couple-parent-label">Putri dari</p>
+            <p class="couple-parents">
+              Bapak Moch. Agus Susanto<br />
+              <span class="parents-and">dan</span> Ibu F. Vivianti
+            </p>
+          </article>
+
+          <!-- Ornamental Ampersand Centerpiece -->
+          <div class="couple-ampersand reveal-bloom delay-2" aria-hidden="true">
+            <svg class="amp-wreath" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="90" cy="90" r="68" stroke="rgba(185,154,91,0.45)" stroke-width="0.9" stroke-dasharray="3 4" />
+              <circle cx="90" cy="90" r="58" stroke="rgba(122,139,116,0.35)" stroke-width="0.7" />
+              <!-- Delicate botanical leaf sprigs -->
+              <path d="M36 62C42 52 50 47 58 43" stroke="#7A8B74" stroke-width="0.9" stroke-linecap="round" />
+              <ellipse cx="43" cy="51" rx="6" ry="2.6" transform="rotate(-38 43 51)" fill="rgba(147,163,139,0.38)" stroke="#7A8B74" stroke-width="0.6" />
+              <ellipse cx="52" cy="42" rx="5.5" ry="2.3" transform="rotate(-18 52 42)" fill="rgba(147,163,139,0.32)" stroke="#7A8B74" stroke-width="0.6" />
+              <circle cx="34" cy="65" r="2.2" fill="#B99A5B" opacity="0.65" />
+
+              <path d="M144 118C138 128 130 133 122 137" stroke="#7A8B74" stroke-width="0.9" stroke-linecap="round" />
+              <ellipse cx="137" cy="129" rx="6" ry="2.6" transform="rotate(-38 137 129)" fill="rgba(147,163,139,0.38)" stroke="#7A8B74" stroke-width="0.6" />
+              <ellipse cx="128" cy="138" rx="5.5" ry="2.3" transform="rotate(-18 128 138)" fill="rgba(147,163,139,0.32)" stroke="#7A8B74" stroke-width="0.6" />
+              <circle cx="146" cy="115" r="2.2" fill="#B99A5B" opacity="0.65" />
+
+              <circle cx="90" cy="22" r="2" fill="#B99A5B" opacity="0.7" />
+              <circle cx="90" cy="158" r="2" fill="#B99A5B" opacity="0.7" />
+            </svg>
+            <span class="amp-symbol">&amp;</span>
+          </div>
+
+          <!-- Groom -->
+          <article class="couple-card reveal-bloom delay-3">
+            <span class="couple-role">Mempelai Pria</span>
+            <h2 class="couple-name">Hasyyidan Muhammad Radifan</h2>
+            <div class="couple-rule" aria-hidden="true"></div>
+            <p class="couple-parent-label">Putra dari</p>
+            <p class="couple-parents">
+              Bapak (Alm) Chusnul Hidayat<br />
+              <span class="parents-and">dan</span> Ibu Aina Niawaty
+            </p>
+          </article>
+
+          <div class="botanical-divider reveal-bloom delay-4" aria-hidden="true">
+            <img src="assets/divider-botanical.jpg" alt="" class="multiply-art" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Detail Acara & Countdown -->
+      <section id="acara" class="section section-acara">
+        <div class="corner-art corner-art--side-l breeze-a reveal-corner" data-parallax="-0.05" aria-hidden="true">
+          <img src="assets/spray-bottom.jpg" alt="" class="multiply-art" />
+        </div>
+
+        <div class="section-inner">
+          <p class="section-eyebrow reveal">Rangkaian Acara</p>
+          <p class="body-prose acara-intro reveal delay-1">
+            Yang InsyaAllah akan dilaksanakan pada:
+          </p>
+
+          <!-- Luxury Arch-Topped Event Card -->
+          <div class="event-card reveal-bloom delay-2">
+            <div class="event-card-inner">
+              <div class="event-card-corner event-card-corner--tl" aria-hidden="true"></div>
+              <div class="event-card-corner event-card-corner--tr" aria-hidden="true"></div>
+              <div class="event-card-corner event-card-corner--bl" aria-hidden="true"></div>
+              <div class="event-card-corner event-card-corner--br" aria-hidden="true"></div>
+
+              <div class="event-crest" aria-hidden="true">
+                <svg viewBox="0 0 64 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 20C16 20 22 14 32 6C42 14 48 20 58 20" stroke="#B99A5B" stroke-width="0.9" stroke-linecap="round" />
+                  <circle cx="32" cy="14" r="2.5" fill="rgba(185,154,91,0.35)" stroke="#B99A5B" stroke-width="0.8" />
+                  <path d="M18 22H46" stroke="#7A8B74" stroke-width="0.7" />
+                </svg>
+              </div>
+
+              <h2 class="event-title">Akad Pernikahan</h2>
+
+              <div class="event-detail-list">
+                <div class="event-detail">
+                  <span class="detail-label">Hari / Tanggal</span>
+                  <strong class="detail-value">Rabu, 17 Maret 2027</strong>
+                </div>
+
+                <div class="detail-sep" aria-hidden="true"><span></span><i></i><span></span></div>
+
+                <div class="event-detail">
+                  <span class="detail-label">Pukul</span>
+                  <strong class="detail-value">07.00–10.00 WIB</strong>
+                </div>
+
+                <div class="detail-sep" aria-hidden="true"><span></span><i></i><span></span></div>
+
+                <div class="event-detail">
+                  <span class="detail-label">Tempat</span>
+                  <strong class="detail-value">Masjid Al-Huda, Griya Shanta</strong>
+                </div>
+              </div>
+
+              <button type="button" id="save-calendar-btn" class="btn-outline event-btn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Simpan ke Kalender</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Real-Time Countdown -->
+          <div class="countdown-wrap reveal delay-3" aria-live="polite">
+            <p class="countdown-title">Menuju Hari Bahagia</p>
+            <div id="countdown" class="countdown-grid">
+              <div class="countdown-box">
+                <span class="countdown-num" id="cd-days">00</span>
+                <span class="countdown-label">Hari</span>
+              </div>
+              <div class="countdown-box">
+                <span class="countdown-num" id="cd-hours">00</span>
+                <span class="countdown-label">Jam</span>
+              </div>
+              <div class="countdown-box">
+                <span class="countdown-num" id="cd-minutes">00</span>
+                <span class="countdown-label">Menit</span>
+              </div>
+              <div class="countdown-box">
+                <span class="countdown-num" id="cd-seconds">00</span>
+                <span class="countdown-label">Detik</span>
+              </div>
+            </div>
+            <p id="countdown-done" class="countdown-done" hidden>
+              Alhamdulillah, hari bahagia telah tiba. Mohon doa restu untuk kedua mempelai.
+            </p>
+          </div>
+
+          <div class="botanical-divider reveal-bloom delay-4" aria-hidden="true">
+            <img src="assets/divider-botanical.jpg" alt="" class="multiply-art" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Lokasi Acara & QR Code -->
+      <section id="lokasi" class="section section-lokasi">
+        <div class="section-inner">
+          <p class="section-eyebrow reveal">Petunjuk Arah</p>
+          <h2 class="section-heading reveal delay-1">Lokasi Acara</h2>
+          <p class="venue-name reveal delay-1">Masjid Al-Huda, Griya Shanta</p>
+
+          <div class="qr-card reveal-bloom delay-2">
+            <div class="qr-frame">
+              <img
+                src="assets/qr-lokasi.jpg"
+                alt="QR Code Lokasi Masjid Al-Huda, Griya Shanta"
+                class="qr-image"
+                loading="lazy"
+              />
+            </div>
+            <p class="qr-caption">QR MAP LOKASI</p>
+            <p class="qr-note">Arahkan kamera ponsel Anda ke kode QR di atas untuk membuka peta lokasi.</p>
+          </div>
+
+          <div class="location-actions reveal delay-3">
+            <a
+              id="google-maps-link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Masjid+Al-Huda+Griya+Shanta"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-7-5.8-7-11a7 7 0 1 1 14 0c0 5.2-7 11-7 11z"></path>
+                <circle cx="12" cy="10" r="2.5"></circle>
+              </svg>
+              <span>Buka Google Maps</span>
+            </a>
+
+            <button type="button" id="copy-location-btn" class="btn-outline">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Salin Lokasi</span>
+            </button>
+          </div>
+
+          <div class="botanical-divider reveal-bloom delay-4" aria-hidden="true">
+            <img src="assets/divider-botanical.jpg" alt="" class="multiply-art" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Penutup Undangan -->
+      <section id="penutup" class="section section-penutup">
+        <div class="section-inner">
+          <p class="body-prose closing-prose reveal">
+            Kehadiran serta doa restu Bapak/Ibu/Saudara/i merupakan kebahagiaan dan kehormatan bagi kami, semoga menjadi awal keberkahan bagi perjalanan rumah tangga kedua mempelai.
+          </p>
+
+          <p class="salam-heading closing-salam reveal delay-1">
+            Wassalamu’alaikum Warahmatullahi Wabarakatuh
+          </p>
+
+          <div class="closing-signature reveal-bloom delay-2">
+            <span class="signature-label">Kami yang berbahagia</span>
+            <p class="signature-names">Zhufira &amp; Radifan</p>
+            <div class="monogram-seal" aria-hidden="true">
+              <span>Z</span>
+              <i>&amp;</i>
+              <span>R</span>
+            </div>
+            <p class="signature-meta">Majelis Akad · 17 · 03 · 2027</p>
+          </div>
+        </div>
+
+        <!-- Panoramic Watercolor Botanical Garden Footer -->
+        <div class="footer-garden reveal-garden" data-parallax="0.04" aria-hidden="true">
+          <img src="assets/footer-garden.jpg" alt="" class="multiply-art footer-garden-img" />
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimalist Floating Navigation Pill -->
+    <nav id="nav-pill" class="nav-pill" aria-label="Navigasi Undangan">
+      <a href="#salam" class="nav-item is-active" data-section="salam" aria-label="Pembuka">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+        </svg>
+        <span>Pembuka</span>
+      </a>
+      <a href="#mempelai" class="nav-item" data-section="mempelai" aria-label="Mempelai">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span>Mempelai</span>
+      </a>
+      <a href="#acara" class="nav-item" data-section="acara" aria-label="Acara">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Acara</span>
+      </a>
+      <a href="#lokasi" class="nav-item" data-section="lokasi" aria-label="Lokasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s-7-5.8-7-11a7 7 0 1 1 14 0c0 5.2-7 11-7 11z"></path>
+          <circle cx="12" cy="10" r="2.5"></circle>
+        </svg>
+        <span>Lokasi</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
